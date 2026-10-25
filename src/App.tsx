@@ -28,14 +28,16 @@
 // import DemoHeatmapController from "./DemoControllers/DemoHeatmapController";
 // import MatterExampleController from "./DemoControllers/MatterExampleController";
 // import SearchMiniGameController from "./HeinessMiniGames/SearchMiniGame/SearchMiniGameController";
-import SteamGameExplorerController from "./SteamGameExplorer/SteamGameExplorerController";
+// import SteamGameExplorerController from "./SteamGameExplorer/SteamGameExplorerController";
+import DamnDiceDerbyMiniGameController from "./HeinessMiniGames/DamnDiceDerbyMiniGame/DamnDiceDerbyMiniGameController";
 // import ButtonDisplayer from "./demoComponents/Buttons/ButtonDisplayer";
 
 
 function App() {
   return (
     <div className="App">
-      <SteamGameExplorerController />
+      {/* <SteamGameExplorerController /> */}
+      <DamnDiceDerbyMiniGameController />
       {/* <SearchMiniGameController /> */}
       {/* <MatterExampleController /> */}
       {/* <AnimatedDisplayCase /> */}
