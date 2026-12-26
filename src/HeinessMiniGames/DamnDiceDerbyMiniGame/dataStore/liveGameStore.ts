@@ -11,7 +11,7 @@ export type Player = {
   id: string;
   name: string;
   cashOnHand: number;
-
+  liveGameId: string;
 };
 
 export type Horse = {
@@ -29,16 +29,19 @@ export type Wager = {
 
 export type Race = {
   id: string;
+  liveGameId: string;
   name: string;
+  raceLength: number;
   horses: Horse[];
   wagers: Wager[];
+  raceMoveCondition: (params: any) => boolean;
 };
-
 
 export interface LiveGame {
   id: string;
   gameClockStatus: GameClockStatus;
   players: Player[];
+  races: Race[];
   turnTimeMinutes: number;
   turnStartTime: Date;
 
@@ -50,7 +53,14 @@ interface LiveGameState {
   resetLiveGameState: () => void;
 }
 
-export const defaultLiveGameState: LiveGame = { id: '', gameClockStatus: GameClockStatus.CREATED, players: [], turnTimeMinutes: 2, turnStartTime: new Date() };
+export const defaultLiveGameState: LiveGame = { 
+  id: '', 
+  gameClockStatus: GameClockStatus.CREATED, 
+  players: [], 
+  races: [],
+  turnTimeMinutes: 2, 
+  turnStartTime: new Date() 
+};
 
 export const liveGameStore = create<LiveGameState>((set) => ({
   liveGameState: defaultLiveGameState,
