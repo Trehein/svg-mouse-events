@@ -1,8 +1,9 @@
 import React from 'react'
 import { gameDataStore } from './dataStore/gameDataStore'
+import { FullGameNodeData } from './SteamGameExplorerController'
 
 const DataSelectionController: React.FC = () => {
-  const gameData: any[] = gameDataStore((state: any) => state.gameData)
+  const gameData: FullGameNodeData[] = gameDataStore((state: any) => state.gameData)
   const forceGraphAnchorNodeKeyField: string = gameDataStore((state: any) => state.forceGraphAnchorNodeKeyField)
   const setForceGraphAnchorNodeKeyField: Function = gameDataStore((state: any) => state.setForceGraphAnchorNodeKeyField)
 

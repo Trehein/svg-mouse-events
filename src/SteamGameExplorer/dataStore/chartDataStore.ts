@@ -12,7 +12,7 @@ const defaultAnchorNode: NodeStyleData = {
 
 const defaultGameNode: NodeStyleData = {
   color: 'sandybrown',
-  radius: 1
+  radius: 5
 }
 
 export const chartDataStore = create((set) => ({
@@ -20,4 +20,5 @@ export const chartDataStore = create((set) => ({
   setAnchorNodeStyle: (newAnchorNodeStyle: NodeStyleData) => set({ anchorNodeStyle: newAnchorNodeStyle}),
   gameNodeStyle: defaultGameNode,
   setGameNodeStyle: (newGameNodeStyle: NodeStyleData) => set({ gameNodeStyle: newGameNodeStyle})
+  
 }))

@@ -1,12 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { SteamDataObj } from './SteamGameExplorerController'
 import ForceGraph from 'react-force-graph-2d'
 import { gameDataStore } from './dataStore/gameDataStore'
 import { chartDataStore, NodeStyleData } from './dataStore/chartDataStore'
-
-interface GameForceWebControllerProps {
-  data: SteamDataObj[] | any
-}
 
 const generateAnchorNodes = (gameNodes: any, anchorField: string) => {
   return gameNodes.reduce((accumulator: any, currentItem: any) => {
@@ -38,14 +33,13 @@ const generateLinkData = (gameNodes: any, mappedAnchorNodes: any, anchorField: s
   return createdLinks
 }
 
-const GameForceWebController: React.FC<GameForceWebControllerProps> = ({data}) => {
+const GameForceWebController: React.FC = () => {
   const [state, setState] = useState({height: 0})
   const gameNodeData: any[] = gameDataStore((state: any) => state.gameNodeData)
   const forceGraphAnchorNodeKeyField: string = gameDataStore((state: any) => state.forceGraphAnchorNodeKeyField)
   const anchorNodes = generateAnchorNodes(gameNodeData, forceGraphAnchorNodeKeyField)
   const anchorNodeStyle: NodeStyleData = chartDataStore((state: any) => state.anchorNodeStyle)
   const gameNodeStyle: NodeStyleData = chartDataStore((state: any) => state.gameNodeStyle)
-
 
   const mappedAnchorNodes = anchorNodes.map((node: any, index: number) => {
     return {
@@ -67,19 +61,19 @@ const GameForceWebController: React.FC<GameForceWebControllerProps> = ({data}) =
   return (
     <div style={{width: '100%', height: '100%'}} ref={containerRef}>
       <ForceGraph 
-          height={state.height}
-          graphData={{nodes: [...gameNodeData, ...mappedAnchorNodes], links: createdLinks}}
-          nodeLabel="title"
-          nodeVal={(d) => {
-            return d.nodeType === 'anchor' ? anchorNodeStyle.radius :  gameNodeStyle.radius
-          }}
-          nodeRelSize={2}
-          nodeColor={(d) => {
-            return d.nodeType === 'anchor' ? anchorNodeStyle.color : gameNodeStyle.color
-          }}
-          linkDirectionalParticles={(d) => {
-            return 1
-          }}
+        height={state.height}
+        graphData={{nodes: [...gameNodeData, ...mappedAnchorNodes], links: createdLinks}}
+        nodeLabel="title"
+        nodeVal={(d) => {
+          return d.nodeType === 'anchor' ? anchorNodeStyle.radius :  gameNodeStyle.radius
+        }}
+        nodeRelSize={2}
+        nodeColor={(d) => {
+          return d.nodeType === 'anchor' ? anchorNodeStyle.color : gameNodeStyle.color
+        }}
+        linkDirectionalParticles={(d) => {
+          return 1
+        }}
       />
     </div>
   )
